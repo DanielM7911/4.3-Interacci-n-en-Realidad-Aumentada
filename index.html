@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AR Experience - Smoker</title>
+    
+    <!-- Librerías de Realidad Aumentada -->
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.0.0/dist/aframe-extras.min.js"></script>
+
+    <!-- Vinculamos nuestra Hoja de Estilos externa -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO (HEADER) -->
+    <header class="ar-header">
+        <div class="header-content">
+            <h1>⚓ ONE PIECE AR ⚓</h1>
+            <p>Escanea el marcador Hiro</p>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR DE BOTONES (UI) -->
+    <div class="ui-container">
+        <div class="btn-group">
+            <!-- Nombres actualizados según tu petición -->
+            <button class="ar-btn btn-purple" onclick="cambiarAnimacion('pl_smoker_2yaf01_opening')">
+                💨 Inicio
+            </button>
+            <button class="ar-btn btn-blue" onclick="cambiarAnimacion('pl_smoker_2yaf01_victory')">
+                🏆 Victoria
+            </button>
+            <button class="ar-btn btn-red" onclick="cambiarAnimacion('pl_smoker_2yaf01_lose')">
+                💀 Derrota
+            </button>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA (FOOTER) -->
+    <footer class="ar-footer">
+        <p>Desarrollado por Daniel Morales</p>
+    </footer>
+
+    <!-- ESCENA AR -->
+    <!-- renderer="logarithmicDepthBuffer: true;" ayuda a que los modelos no parpadeen -->
+    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;" renderer="logarithmicDepthBuffer: true;">
+        
+        <a-assets>
+            <!-- Asegúrate que este archivo esté en la misma carpeta -->
+            <a-asset-item id="avatar-model" src="one_piece.glb"></a-asset-item>
+        </a-assets>
+
+        <a-marker preset="hiro">
+            <a-entity 
+                id="personaje"
+                gltf-model="#avatar-model" 
+                scale="50 50 50" 
+                rotation="-90 0 0" 
+                position="0 0 0"
+                animation-mixer="clip: pl_smoker_2yaf01_opening; crossFadeDuration: 0.3; loop: repeat">
+            </a-entity>
+        </a-marker>
+
+        <a-entity camera></a-entity>
+    </a-scene>
+
+    <!-- Vinculamos nuestro Script externo -->
+    <script src="script.js"></script>
+</body>
+</html>

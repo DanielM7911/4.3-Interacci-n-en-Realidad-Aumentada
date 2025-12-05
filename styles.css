@@ -1,0 +1,112 @@
+/* Reset básico */
+body { 
+    margin: 0; 
+    overflow: hidden; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+}
+
+/* --- ENCABEZADO (HEADER) --- */
+.ar-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Fondo negro semitransparente */
+    backdrop-filter: blur(5px);      /* Efecto borroso */
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header-content h1 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffd700; /* Color dorado */
+}
+
+.header-content p {
+    margin: 2px 0 0 0;
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+/* --- PIE DE PÁGINA (FOOTER) --- */
+.ar-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    padding: 8px 0;
+    font-size: 11px;
+    z-index: 1000;
+    pointer-events: none; /* Para que no bloquee toques en la pantalla baja */
+}
+
+/* --- CONTENEDOR DE BOTONES --- */
+.ui-container {
+    position: fixed;
+    /* Lo colocamos encima del footer (aprox 60px desde abajo) */
+    bottom: 60px; 
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 2000;
+    pointer-events: none;
+}
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    /* Fondo estilo cápsula flotante */
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px 20px;
+    border-radius: 30px;
+    pointer-events: auto; /* IMPORTANTE: Para poder hacer click */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    max-width: 90%;
+}
+
+/* --- DISEÑO DE BOTONES --- */
+.ar-btn {
+    border: none;
+    border-radius: 50px;
+    padding: 10px 20px;
+    color: white;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ar-btn:active {
+    transform: scale(0.95);
+    filter: brightness(0.8);
+}
+
+/* Colores personalizados */
+.btn-purple { 
+    background: linear-gradient(135deg, #8E2DE2, #4A00E0); 
+}
+.btn-blue { 
+    background: linear-gradient(135deg, #00c6ff, #0072ff); 
+}
+.btn-red { 
+    background: linear-gradient(135deg, #eb3349, #f45c43); 
+}
